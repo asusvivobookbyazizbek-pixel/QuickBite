@@ -6,8 +6,35 @@
 
 (function () {
   const STORAGE_LANG = "qb_lang";
+  const STORAGE_THEME = "qb_theme";
   const STORAGE_CART = "qb_cart";
   const STORAGE_SURVEY = "qb_survey_stats";
+
+  // Theme Helpers (Dark / Light Mode)
+  function getTheme() {
+    const saved = localStorage.getItem(STORAGE_THEME);
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function applyTheme(theme, announce) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(STORAGE_THEME, theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0E131A" : "#FAF8F4");
+    }
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      const lbl = theme === "dark" ? t("themeToLight") : t("themeToDark");
+      btn.setAttribute("aria-label", lbl);
+      btn.setAttribute("title", lbl);
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+    if (announce) {
+      showToast(theme === "dark" ? t("themeToastDark") : t("themeToastLight"));
+    }
+  }
 
   // Helpers
   function getLang() {
@@ -75,6 +102,10 @@
     document.querySelectorAll(".cart-count").forEach((el) => {
       el.textContent = count;
     });
+    document.querySelectorAll(".bnav-badge").forEach((el) => {
+      el.textContent = count;
+      el.hidden = count === 0;
+    });
   }
 
   function showToast(msg) {
@@ -108,9 +139,16 @@
       btn.classList.toggle("active", btn.dataset.lang === lang);
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      const lbl = isDark ? t("themeToLight") : t("themeToDark");
+      themeBtn.setAttribute("aria-label", lbl);
+      themeBtn.setAttribute("title", lbl);
+    }
   }
 
-  /* ---------- Render Shared Header & Footer ---------- */
+  /* ---------- Render Shared Header, Mobile Bottom Bar & Footer ---------- */
   function initShell() {
     const page = document.body.dataset.page || "home";
     const headerHost = document.getElementById("site-header-host");
@@ -137,6 +175,10 @@
             </nav>
 
             <div class="header-actions">
+              <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Dark Mode">
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              </button>
               <div class="lang-toggle" role="group" aria-label="Language switcher">
                 <button type="button" class="lang-btn" data-lang="en">EN</button>
                 <button type="button" class="lang-btn" data-lang="uz">UZ</button>
@@ -145,7 +187,6 @@
                 <span data-i18n="cartLabel">Order</span>
                 <span class="cart-count">0</span>
               </a>
-              <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
             </div>
           </div>
         </header>
@@ -163,7 +204,7 @@
               </span>
               <div>
                 <div style="font-weight:700;font-family:var(--font-display);" data-i18n="footerTag">QuickBite Campus</div>
-                <div style="font-size:0.82rem;color:var(--ink-muted);" data-i18n="footerNote">5-Page Interactive Prototype</div>
+                <div style="font-size:0.82rem;color:var(--ink-muted);" data-i18n="footerNote">v2.0 Interactive Prototype</div>
               </div>
             </div>
             <div class="footer-links">
@@ -175,6 +216,30 @@
             </div>
           </div>
         </footer>
+
+        <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
+          <a href="./index.html" class="bnav-item ${page === "home" ? "active" : ""}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span data-i18n="mNavHome">Home</span>
+          </a>
+          <a href="./menu.html" class="bnav-item ${page === "menu" ? "active" : ""}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="12" y2="17"/></svg>
+            <span data-i18n="mNavMenu">Menu</span>
+          </a>
+          <a href="./order.html" class="bnav-item ${page === "order" ? "active" : ""}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span class="bnav-badge" hidden>0</span>
+            <span data-i18n="mNavOrder">Order</span>
+          </a>
+          <a href="./kiosk.html" class="bnav-item ${page === "kiosk" ? "active" : ""}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><circle cx="12" cy="17" r="1.2"/></svg>
+            <span data-i18n="mNavKiosk">Kiosk</span>
+          </a>
+          <a href="./data.html" class="bnav-item ${page === "data" ? "active" : ""}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-i18n="mNavData">Data</span>
+          </a>
+        </nav>
       `;
     }
 
@@ -182,16 +247,16 @@
       btn.addEventListener("click", () => setLang(btn.dataset.lang));
     });
 
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const mainNav = document.getElementById("main-nav");
-    if (menuBtn && mainNav) {
-      menuBtn.addEventListener("click", () => {
-        const isOpen = mainNav.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(isOpen));
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next, true);
       });
     }
 
     document.documentElement.lang = getLang();
+    applyTheme(getTheme(), false);
     applyTranslations();
     updateCartBadge();
   }

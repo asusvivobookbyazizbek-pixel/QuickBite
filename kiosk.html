@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F4" />
   <title>No-Phone Access: Hallway Kiosk — QuickBite Campus</title>
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <script>(function(){var t=localStorage.getItem('qb_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -141,13 +143,13 @@
 
             <div id="kiosk-ticket-view" hidden style="text-align:center;padding:0.5rem 0;">
               <div class="paper-ticket">
-                <div style="font-weight:800;font-size:0.9rem;color:var(--ink);" data-i18n="simTicketHeader">QUICKBITE CAMPUS KIOSK</div>
-                <div style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.2rem;" data-i18n="simTicketSub">EXPRESS PICKUP TICKET • NO PHONE NEEDED</div>
+                <div style="font-weight:800;font-size:0.9rem;color:#1A2B3C;" data-i18n="simTicketHeader">QUICKBITE CAMPUS KIOSK</div>
+                <div class="ticket-sub" style="font-size:0.68rem;margin-top:0.2rem;" data-i18n="simTicketSub">EXPRESS PICKUP TICKET • NO PHONE NEEDED</div>
                 <div class="ticket-code" id="ticket-number">K-108</div>
-                <div id="ticket-meal" style="font-family:var(--font-body);font-weight:700;font-size:0.9rem;"></div>
-                <div id="ticket-slot" style="font-family:var(--font-body);font-size:0.82rem;color:var(--ink-secondary);margin-top:0.25rem;"></div>
+                <div id="ticket-meal" style="font-family:var(--font-body);font-weight:700;font-size:0.9rem;color:#1A2B3C;"></div>
+                <div id="ticket-slot" class="ticket-sub" style="font-family:var(--font-body);font-size:0.82rem;margin-top:0.25rem;"></div>
                 <div class="barcode-bars" aria-hidden="true"></div>
-                <div style="font-size:0.7rem;font-weight:700;color:var(--green-text);margin-top:0.5rem;" data-i18n="simTicketPay">
+                <div class="ticket-pay" style="font-size:0.7rem;font-weight:700;margin-top:0.5rem;" data-i18n="simTicketPay">
                   PAY AT PICKUP WINDOW (CASH / CARD)
                 </div>
               </div>

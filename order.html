@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F4" />
   <title>Order &amp; Time Slots — QuickBite Campus</title>
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <script>(function(){var t=localStorage.getItem('qb_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -159,11 +161,11 @@
       </p>
 
       <div class="paper-ticket" style="max-width:100%;">
-        <div style="font-size:0.74rem;letter-spacing:0.08em;color:var(--ink-muted);" data-i18n="modalOrderCodeLbl">PICKUP PASS NUMBER</div>
+        <div class="ticket-sub" style="font-size:0.74rem;letter-spacing:0.08em;" data-i18n="modalOrderCodeLbl">PICKUP PASS NUMBER</div>
         <div class="ticket-code" id="modal-pass-code">QB-204</div>
-        <div id="modal-pass-details" style="font-size:0.84rem;font-family:var(--font-body);font-weight:600;color:var(--ink);"></div>
+        <div id="modal-pass-details" style="font-size:0.84rem;font-family:var(--font-body);font-weight:600;color:#1A2B3C;"></div>
         <div class="barcode-bars" aria-hidden="true"></div>
-        <div id="modal-pass-pay" style="font-size:0.78rem;font-family:var(--font-body);font-weight:700;color:var(--green-text);margin-top:0.5rem;"></div>
+        <div id="modal-pass-pay" class="ticket-pay" style="font-size:0.78rem;font-family:var(--font-body);font-weight:700;margin-top:0.5rem;"></div>
       </div>
 
       <button type="button" class="btn btn-dark" style="margin-top:1.35rem;min-width:160px;" data-close-modal data-i18n="modalOrderClose">Done</button>

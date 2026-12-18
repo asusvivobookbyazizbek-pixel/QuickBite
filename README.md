@@ -1,6 +1,10 @@
-# QuickBite Campus 🍽️⏱️
+# QuickBite Campus v2.0 🍽️⏱️
 
-A 5-page bilingual (**English / Uzbek**) static web prototype built with pure **HTML, CSS, and JavaScript** (no backend required) to eliminate university cafeteria lunch queues.
+A 5-page bilingual (**English / Uzbek**), **Dark & Light Mode**, **Mobile-First** static web prototype built with pure **HTML, CSS, and JavaScript** (no backend required) to eliminate university cafeteria lunch queues.
+
+## What's New in v2.0
+- **Dark / Light Mode**: Instant theme toggle with system preference detection, zero-flash page navigation, and high-contrast Green/Yellow/Red queue pills in both themes.
+- **Mobile-First App Experience**: Native-style fixed bottom tab bar on phones with live cart badge, horizontal swipeable menu filters, 44px+ touch targets, bottom-sheet modals, and safe-area support.
 
 ## 5 Pages Included
 
