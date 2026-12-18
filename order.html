@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order &amp; Time Slots — QuickBite Campus</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-page="order">
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="orderEyebrow">Page 3 • Smart Scheduling &amp; Flexible Checkout</span>
+        <h1 data-i18n="orderTitle">Order &amp; Pickup Time Slots</h1>
+        <p class="lead" data-i18n="orderLead">
+          Reserve a dedicated 10-minute pickup window so your meal is prepared just before you arrive. Pay online or pay at pickup.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <form id="order-checkout-form" class="order-layout">
+          <!-- Left Column: Items + Time Slots + Payment Options -->
+          <div style="display:grid;gap:1.5rem;">
+            <!-- Step 1: Items -->
+            <div class="card">
+              <h2 style="font-size:1.3rem;" data-i18n="stepItemsTitle">1. Your Meal Selection</h2>
+              <p style="margin:0.3rem 0 1rem;font-size:0.9rem;color:var(--ink-secondary);" data-i18n="stepItemsSub">
+                Adjust quantities or add quick campus favorites.
+              </p>
+
+              <div id="order-cart-list"></div>
+
+              <div style="margin-top:1.1rem;">
+                <div style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);margin-bottom:0.55rem;" data-i18n="quickAddTitle">
+                  Need a drink or quick bite?
+                </div>
+                <div class="filter-tabs" id="quick-add-row"></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Time Slots -->
+            <div class="card">
+              <h2 style="font-size:1.3rem;" data-i18n="stepSlotTitle">2. Select Your 10-Minute Pickup Window</h2>
+              <p style="margin:0.3rem 0 0;font-size:0.9rem;color:var(--ink-secondary);" data-i18n="stepSlotSub">
+                Each slot is capped at 25 orders to eliminate crowding at the counter.
+              </p>
+              <div class="slot-grid" id="slot-grid"></div>
+            </div>
+
+            <!-- Step 3: Multiple Payment Options + Pay at Pickup -->
+            <div class="card">
+              <h2 style="font-size:1.3rem;" data-i18n="stepPayTitle">3. Choose Payment Method</h2>
+              <p style="margin:0.3rem 0 0;font-size:0.9rem;color:var(--ink-secondary);" data-i18n="stepPaySub">
+                Multiple flexible payment choices—including no-prepayment 'Pay at Pickup'.
+              </p>
+
+              <div class="payment-grid">
+                <button type="button" class="pay-option featured-pickup selected" data-pay="pickup">
+                  <span class="pay-badge" data-i18n="payPickupBadge">No Prepayment Required</span>
+                  <div style="font-weight:700;font-size:0.98rem;margin-top:0.2rem;">💵 <span data-i18n="payPickupTitle">Pay at Pickup (Cash / Card)</span></div>
+                  <div style="font-size:0.82rem;color:var(--ink-secondary);" data-i18n="payPickupDesc">
+                    Reserve your meal now and pay in person when you grab it at the express window.
+                  </div>
+                </button>
+
+                <button type="button" class="pay-option" data-pay="id">
+                  <div style="font-weight:700;font-size:0.98rem;">🪪 <span data-i18n="payIdTitle">Student Campus ID Card</span></div>
+                  <div style="font-size:0.82rem;color:var(--ink-secondary);" data-i18n="payIdDesc">
+                    Tap your university meal-plan card balance with 0% fee.
+                  </div>
+                </button>
+
+                <button type="button" class="pay-option" data-pay="wallet">
+                  <div style="font-weight:700;font-size:0.98rem;">📱 <span data-i18n="payWalletTitle">Click / Payme Mobile</span></div>
+                  <div style="font-size:0.82rem;color:var(--ink-secondary);" data-i18n="payWalletDesc">
+                    Instant local mobile wallet transfer via QR.
+                  </div>
+                </button>
+
+                <button type="button" class="pay-option" data-pay="card">
+                  <div style="font-weight:700;font-size:0.98rem;">💳 <span data-i18n="payCardTitle">Uzcard / Humo / Visa</span></div>
+                  <div style="font-size:0.82rem;color:var(--ink-secondary);" data-i18n="payCardDesc">
+                    Fast online bank card payment for instant grab-and-go.
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Student Details & Summary -->
+          <aside class="card order-summary-card">
+            <h2 style="font-size:1.3rem;margin-bottom:1rem;" data-i18n="summaryTitle">Pickup Summary</h2>
+
+            <div class="form-field">
+              <label for="student-name" data-i18n="studentNameLbl">Student Name (Printed on Bag)</label>
+              <input id="student-name" type="text" class="input" placeholder="e.g. Azizbek Karimov" required />
+            </div>
+
+            <div class="form-field">
+              <label for="student-id" data-i18n="studentIdLbl">Student ID / Group (Optional)</label>
+              <input id="student-id" type="text" class="input" placeholder="e.g. CS-204" />
+            </div>
+
+            <div class="form-field">
+              <label for="pickup-note" data-i18n="pickupNoteLbl">Special Note (e.g. No onions, extra napkins)</label>
+              <input id="pickup-note" type="text" class="input" placeholder="Optional..." />
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:1rem;display:grid;gap:0.65rem;font-size:0.92rem;">
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+                <span style="color:var(--ink-secondary);" data-i18n="summarySlot">Time Slot</span>
+                <strong id="summary-slot-val" style="font-family:var(--font-mono);">12:00 – 12:10</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+                <span style="color:var(--ink-secondary);" data-i18n="summaryPay">Payment</span>
+                <strong id="summary-pay-val" style="text-align:right;">Pay at Pickup</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+                <span style="color:var(--ink-secondary);" data-i18n="summaryWait">Est. Pickup Wait</span>
+                <span class="status-pill status-green" style="font-size:0.75rem;padding:0.18rem 0.6rem;">
+                  <span class="status-dot"></span>
+                  <span data-i18n="summaryWaitVal">~2 min at Express Window</span>
+                </span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--border);padding-top:0.85rem;margin-top:0.25rem;">
+                <span style="font-weight:700;font-size:1.05rem;" data-i18n="summaryTotal">Total</span>
+                <span id="summary-total-val" style="font-family:var(--font-mono);font-size:1.3rem;font-weight:800;color:var(--brand);">0 UZS</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1.25rem;" data-i18n="btnConfirmOrder">
+              Confirm Pickup Reservation
+            </button>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Dialog Confirmation Modal -->
+  <dialog id="order-confirm-dialog" class="modal-dialog" aria-labelledby="modal-order-title">
+    <div class="modal-inner" style="text-align:center;">
+      <div class="modal-header">
+        <span class="status-pill status-green"><span class="status-dot"></span>Confirmed</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <img src="./assets/logo.jpg" alt="QuickBite Campus" style="width:68px;height:68px;margin:0 auto 0.75rem;border-radius:16px;border:1px solid var(--border);" />
+      <h2 id="modal-order-title" data-i18n="modalOrderTitle">Pickup Slot Confirmed!</h2>
+      <p style="color:var(--ink-secondary);font-size:0.92rem;margin:0.4rem 0 1.25rem;" data-i18n="modalOrderSub">
+        Show this pass at the QuickBite Express Pickup Window.
+      </p>
+
+      <div class="paper-ticket" style="max-width:100%;">
+        <div style="font-size:0.74rem;letter-spacing:0.08em;color:var(--ink-muted);" data-i18n="modalOrderCodeLbl">PICKUP PASS NUMBER</div>
+        <div class="ticket-code" id="modal-pass-code">QB-204</div>
+        <div id="modal-pass-details" style="font-size:0.84rem;font-family:var(--font-body);font-weight:600;color:var(--ink);"></div>
+        <div class="barcode-bars" aria-hidden="true"></div>
+        <div id="modal-pass-pay" style="font-size:0.78rem;font-family:var(--font-body);font-weight:700;color:var(--green-text);margin-top:0.5rem;"></div>
+      </div>
+
+      <button type="button" class="btn btn-dark" style="margin-top:1.35rem;min-width:160px;" data-close-modal data-i18n="modalOrderClose">Done</button>
+    </div>
+  </dialog>
+
+  <div id="site-footer-host"></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

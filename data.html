@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data &amp; Poster — QuickBite Campus</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-page="data">
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="dataEyebrow">Page 5 • Research Evidence &amp; Campaign</span>
+        <h1 data-i18n="dataTitle">Survey Data, Charts &amp; Campus Poster</h1>
+        <p class="lead" data-i18n="dataLead">
+          Evidence collected from university students showing why cafeteria lines hurt daily campus life—and how QuickBite cuts wait times by over 80%.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 1: Charts -->
+    <section class="section-sm">
+      <div class="container grid-2">
+        <!-- Chart 1: Wait Time Reduction -->
+        <article class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div>
+              <h2 style="font-size:1.3rem;" data-i18n="chart1Title">Average Wait Time: Before vs. QuickBite</h2>
+              <p style="margin:0.3rem 0 0;font-size:0.88rem;color:var(--ink-secondary);" data-i18n="chart1Sub">
+                Measured across peak lunch rush (12:00–13:30) vs. off-peak hours.
+              </p>
+            </div>
+          </div>
+
+          <div class="filter-tabs" style="margin-top:1rem;">
+            <button type="button" class="filter-tab active" data-chart-mode="peak" data-i18n="btnChartPeak">Peak Lunch (12:00–13:30)</button>
+            <button type="button" class="filter-tab" data-chart-mode="all" data-i18n="btnChartAll">All-Day Average</button>
+          </div>
+
+          <div class="chart-bars" id="wait-chart"></div>
+        </article>
+
+        <!-- Chart 2: Live Student Survey Results -->
+        <article class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
+            <div>
+              <h2 style="font-size:1.3rem;" data-i18n="chart2Title">Student Survey Results</h2>
+              <p style="margin:0.3rem 0 0;font-size:0.88rem;color:var(--ink-secondary);" data-i18n="chart2Sub">
+                Responses from campus students on lunch habits and feature priorities.
+              </p>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-family:var(--font-mono);font-size:1.6rem;font-weight:800;color:var(--brand);line-height:1;" id="survey-total-count">84</div>
+              <div style="font-size:0.72rem;color:var(--ink-muted);" data-i18n="surveyCountLbl">Total Survey Responses</div>
+            </div>
+          </div>
+
+          <div class="chart-bars" id="survey-chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Google Form + Clear Photo of the Poster -->
+    <section class="section section-alt">
+      <div class="container grid-2" style="align-items:start;">
+        <!-- Google Form Column -->
+        <div style="display:grid;gap:1.25rem;">
+          <div class="form-embed-box">
+            <div class="form-embed-header">
+              <div>
+                <div style="font-size:0.74rem;opacity:0.85;text-transform:uppercase;letter-spacing:0.06em;">Google Forms</div>
+                <strong style="font-size:1.05rem;" data-i18n="formTitle">Campus Feedback Google Form</strong>
+              </div>
+              <span style="background:rgba(255,255,255,0.2);padding:0.25rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:700;">Live Demo</span>
+            </div>
+
+            <div class="form-embed-body" id="live-gform-container">
+              <p style="margin:0 0 1.15rem;font-size:0.9rem;color:var(--ink-secondary);" data-i18n="formSub">
+                Submit a quick response below (updates the chart live!) or embed your team's live Google Form URL.
+              </p>
+
+              <form id="mock-google-form">
+                <div class="form-field">
+                  <label data-i18n="formQ1">How long do you usually wait in the cafeteria line at lunch?</label>
+                  <select name="wait" class="input" required>
+                    <option value="15plus">15 – 25 minutes</option>
+                    <option value="10">8 – 14 minutes</option>
+                    <option value="under5">Under 5 minutes</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label data-i18n="formQ2">Which QuickBite feature helps you the most?</label>
+                  <select name="feature" class="input" required>
+                    <option value="slots">10-Minute Pickup Time Slots</option>
+                    <option value="queue">Live Green / Yellow / Red Queue</option>
+                    <option value="kiosk">No-Phone Hallway Ticket Kiosk</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label data-i18n="formQ3">Preferred payment option?</label>
+                  <select name="payment" class="input" required>
+                    <option value="pickup">Pay at Pickup (Cash or Card)</option>
+                    <option value="wallet">Click / Payme Mobile</option>
+                    <option value="id">Student Campus ID Card</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="formSubmit">
+                  Submit Survey Response
+                </button>
+                <p id="form-thanks-msg" hidden style="margin:0.85rem 0 0;font-size:0.88rem;font-weight:600;color:var(--green-text);" data-i18n="formThanks">
+                  Thank you! Your response was added to the live chart above.
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <!-- Optional Real Google Form Embed Helper -->
+          <details class="card" style="padding:1.1rem 1.25rem;">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.92rem;" data-i18n="embedToggle">
+              Connect Your Real Google Form Embed Link
+            </summary>
+            <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0.65rem 0;" data-i18n="embedHelp">
+              Paste your Google Form embed URL (ending in ?embedded=true) to preview it live right here:
+            </p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <input id="gform-url-input" type="url" class="input" style="flex:1;min-width:200px;" placeholder="https://docs.google.com/forms/d/e/.../viewform?embedded=true" />
+              <button type="button" id="load-gform-btn" class="btn btn-dark btn-sm" data-i18n="embedBtn">Load Google Form</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Clear Poster Photo Column -->
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <h2 style="font-size:1.35rem;" data-i18n="posterTitle">Official QuickBite Campus Poster</h2>
+              <p style="margin:0.25rem 0 0;font-size:0.88rem;color:var(--ink-secondary);" data-i18n="posterSub">
+                Clear high-resolution view of our hallway awareness poster. Click the poster to zoom in.
+              </p>
+            </div>
+          </div>
+
+          <button type="button" id="poster-frame-btn" class="poster-frame" style="padding:0;width:100%;display:block;" aria-label="Zoom poster fullscreen">
+            <img
+              id="poster-img"
+              src="./assets/poster-quickbite.jpg"
+              alt="QuickBite Campus Campaign Poster showing 3 steps, Green/Yellow/Red wait badges, No-Phone Hallway Kiosk, Pay at Pickup, and QR code"
+            />
+          </button>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1rem;align-items:center;">
+            <button type="button" id="poster-zoom-btn" class="btn btn-dark btn-sm">🔍 <span data-i18n="posterZoomBtn">Zoom Fullscreen</span></button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              📷 <span data-i18n="posterUploadBtn">Preview Your Own Poster Photo</span>
+              <input id="poster-file-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+          <p style="font-size:0.8rem;color:var(--ink-muted);margin:0.85rem 0 0;" data-i18n="posterHint">
+            Team tip: To replace with your printed photo permanently before pushing to GitHub, save your image as assets/poster-quickbite.jpg.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Poster Lightbox -->
+  <dialog id="poster-dialog" class="modal-dialog modal-wide" aria-label="Poster Fullscreen View">
+    <div class="modal-inner" style="padding:1rem;">
+      <div class="modal-header" style="margin-bottom:0.75rem;">
+        <strong data-i18n="posterTitle">Official QuickBite Campus Poster</strong>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <img
+        id="poster-modal-img"
+        src="./assets/poster-quickbite.jpg"
+        alt="QuickBite Campus Poster Fullscreen"
+        style="width:100%;max-height:80vh;object-fit:contain;border-radius:12px;"
+      />
+    </div>
+  </dialog>
+
+  <div id="site-footer-host"></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

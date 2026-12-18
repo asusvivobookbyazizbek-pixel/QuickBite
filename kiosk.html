@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No-Phone Access: Hallway Kiosk — QuickBite Campus</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-page="kiosk">
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="kioskEyebrow">Page 4 • Inclusive Campus Design</span>
+        <h1 data-i18n="kioskTitle">No-Phone Access: Hallway Ticket Kiosk</h1>
+        <p class="lead" data-i18n="kioskLead">
+          Dead phone battery? No mobile internet? Forgot your smartphone? Our hallway touch-kiosk ensures 100% of students can skip the cafeteria queue.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kiosk Photo + Why It Matters -->
+    <section class="section-sm">
+      <div class="container grid-2" style="align-items:center;">
+        <div class="hero-media">
+          <img
+            src="./assets/kiosk-hallway.jpg"
+            alt="QuickBite Campus self-service hallway touchscreen ticket kiosk printing a paper queue ticket"
+          />
+        </div>
+
+        <div style="display:grid;gap:1.25rem;">
+          <div class="card">
+            <h2 style="font-size:1.45rem;" data-i18n="kioskWhyTitle">Why No-Phone Access Matters</h2>
+            <ul class="check-list">
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="kioskWhy1">Zero digital exclusion—freshmen, guests, and staff can order without installing any app.</span></li>
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="kioskWhy2">Placed right in main campus hallways so you can book lunch on the walk between classes.</span></li>
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="kioskWhy3">Prints a numbered thermal paper ticket with your exact pickup window and cubby letter.</span></li>
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="kioskWhy4">Works seamlessly with Cash or Card at the 'Pay at Pickup' counter.</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;" data-i18n="kioskLocTitle">3 Campus Kiosk Locations</h3>
+            <ul class="check-list" style="margin-top:0;">
+              <li><span>📍</span><span data-i18n="kioskLoc1">Building A — Main Lobby near Elevator</span></li>
+              <li><span>📍</span><span data-i18n="kioskLoc2">Main Library — 1st Floor Study Corridor</span></li>
+              <li><span>📍</span><span data-i18n="kioskLoc3">Cafeteria Entrance — Express Wall Station</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Steps -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="kioskStepsTitle">How the Hallway Kiosk Works (4 Steps)</h2>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon-badge">👆</div>
+            <h3 data-i18n="ks1T">1. Tap Screen or Campus ID</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:0.5rem;" data-i18n="ks1D">
+              Walk up to any hallway kiosk and tap 'Start' (or scan your Student ID for 1-tap login).
+            </p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">🍱</div>
+            <h3 data-i18n="ks2T">2. Pick Meal &amp; Color Slot</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:0.5rem;" data-i18n="ks2D">
+              Large visual buttons show today's menu with Green/Yellow/Red wait badges.
+            </p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">🖨️</div>
+            <h3 data-i18n="ks3T">3. Take Paper Ticket</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:0.5rem;" data-i18n="ks3D">
+              A crisp numbered ticket (e.g. K-108) prints in 3 seconds with your pickup time.
+            </p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">💵</div>
+            <h3 data-i18n="ks4T">4. Pick Up &amp; Pay</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:0.5rem;" data-i18n="ks4D">
+              Head to the Express Window when your slot starts, hand over the ticket, and pay cash or card.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Hallway Kiosk Simulator -->
+    <section class="section">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header" style="text-align:center;justify-content:center;">
+          <div>
+            <h2 data-i18n="simTitle">Try the Interactive Hallway Kiosk</h2>
+            <p style="margin-inline:auto;" data-i18n="simSub">
+              Click through this live mockup to print a sample paper queue ticket.
+            </p>
+          </div>
+        </div>
+
+        <div class="kiosk-shell">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;padding:0 0.35rem;">
+            <div style="display:flex;align-items:center;gap:0.6rem;font-family:var(--font-display);font-weight:800;">
+              <img src="./assets/logo.jpg" alt="QuickBite" style="width:30px;height:30px;border-radius:8px;background:#fff;" />
+              <span>QuickBite Hallway Kiosk #02</span>
+            </div>
+            <span class="status-pill status-green" style="font-size:0.74rem;"><span class="status-dot"></span>Online • Paper OK</span>
+          </div>
+
+          <div class="kiosk-screen">
+            <div id="kiosk-step-view">
+              <div class="kiosk-topbar">
+                <strong data-i18n="simStep1">Step 1: Choose a Meal</strong>
+                <span style="font-size:0.8rem;color:var(--ink-muted);">No App • No Phone</span>
+              </div>
+              <div class="kiosk-choices" id="kiosk-meals"></div>
+
+              <div class="kiosk-topbar" style="margin-top:1.25rem;">
+                <strong data-i18n="simStep2">Step 2: Choose Pickup Time</strong>
+                <span class="status-pill status-green" style="font-size:0.72rem;padding:0.15rem 0.5rem;"><span class="status-dot"></span>Express Window A</span>
+              </div>
+              <div class="kiosk-choices" id="kiosk-slots"></div>
+
+              <div style="margin-top:1.35rem;text-align:center;">
+                <button type="button" id="kiosk-print-btn" class="btn btn-primary" style="min-width:240px;">
+                  🖨️ <span data-i18n="simPrintBtn">Print Paper Ticket</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="kiosk-ticket-view" hidden style="text-align:center;padding:0.5rem 0;">
+              <div class="paper-ticket">
+                <div style="font-weight:800;font-size:0.9rem;color:var(--ink);" data-i18n="simTicketHeader">QUICKBITE CAMPUS KIOSK</div>
+                <div style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.2rem;" data-i18n="simTicketSub">EXPRESS PICKUP TICKET • NO PHONE NEEDED</div>
+                <div class="ticket-code" id="ticket-number">K-108</div>
+                <div id="ticket-meal" style="font-family:var(--font-body);font-weight:700;font-size:0.9rem;"></div>
+                <div id="ticket-slot" style="font-family:var(--font-body);font-size:0.82rem;color:var(--ink-secondary);margin-top:0.25rem;"></div>
+                <div class="barcode-bars" aria-hidden="true"></div>
+                <div style="font-size:0.7rem;font-weight:700;color:var(--green-text);margin-top:0.5rem;" data-i18n="simTicketPay">
+                  PAY AT PICKUP WINDOW (CASH / CARD)
+                </div>
+              </div>
+
+              <button type="button" id="kiosk-reset-btn" class="btn btn-dark btn-sm" style="margin-top:1.25rem;" data-i18n="simResetBtn">
+                Start New Kiosk Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

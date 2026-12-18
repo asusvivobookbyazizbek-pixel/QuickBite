@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickBite Campus — Smart Pickup &amp; Live Queue</title>
+  <meta name="description" content="QuickBite Campus eliminates university cafeteria lunch queues with live Green/Yellow/Red wait times, pickup time slots, Pay at Pickup, and phone-free hallway kiosks." />
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-page="home">
+  <div id="site-header-host"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="homeEyebrow">University Cafeteria Queue Solution</span>
+          <h1 data-i18n="homeTitle">Skip the Cafeteria Line. Save Your Lunch Break.</h1>
+          <p class="lead" data-i18n="homeLead">
+            QuickBite Campus turns chaotic 20-minute lunch queues into calm 2-minute pickups with live Green/Yellow/Red wait times, scheduled pickup slots, Pay-at-Pickup flexibility, and phone-free hallway kiosks.
+          </p>
+
+          <div class="btn-group">
+            <a href="./menu.html" class="btn btn-primary" data-i18n="homeBtnMenu">Check Live Queue &amp; Menu</a>
+            <a href="./order.html" class="btn btn-secondary" data-i18n="homeBtnOrder">Reserve a Time Slot</a>
+            <a href="./kiosk.html" class="btn btn-secondary" data-i18n="homeBtnKiosk">See Hallway Kiosk</a>
+          </div>
+
+          <div class="stat-strip">
+            <div>
+              <div class="stat-value" style="color:var(--red-text);" data-i18n="statWaitBefore">19 min</div>
+              <div class="stat-label" data-i18n="statWaitBeforeLbl">Old peak lunch wait</div>
+            </div>
+            <div>
+              <div class="stat-value" style="color:var(--green-text);" data-i18n="statWaitAfter">3 min</div>
+              <div class="stat-label" data-i18n="statWaitAfterLbl">With QuickBite pickup</div>
+            </div>
+            <div>
+              <div class="stat-value accent" data-i18n="statAccess">100%</div>
+              <div class="stat-label" data-i18n="statAccessLbl">Phone-free kiosk access</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="./assets/hero-cafeteria.jpg"
+            alt="Students quickly picking up pre-ordered hot meals from numbered QuickBite Campus cubbies with no waiting line"
+            fetchpriority="high"
+          />
+          <div class="hero-float-badge">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <span class="brand-logo-wrap" style="width:40px;height:40px;">
+                <img src="./assets/logo.jpg" alt="QuickBite" class="brand-logo-img" />
+              </span>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;" data-i18n="heroBadgeTitle">Express Pickup Window Open</div>
+                <div style="font-size:0.8rem;color:var(--ink-muted);" data-i18n="heroBadgeSub">Current avg pickup wait: 2–3 min</div>
+              </div>
+            </div>
+            <span class="status-pill status-green">
+              <span class="status-dot"></span>
+              3 min
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Problem vs Solution -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="problemEyebrow">01 • The Campus Problem</span>
+            <h2 data-i18n="problemTitle">Why Students Lose Their Lunch Break</h2>
+            <p data-i18n="problemLead">
+              Between 12:00 and 13:30, hundreds of students leave lectures at the exact same minute—creating a bottleneck at every cafeteria counter.
+            </p>
+          </div>
+          <div class="brand-logo-card" aria-hidden="true">
+            <img src="./assets/logo.jpg" alt="QuickBite Campus official logo" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card problem-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <h3 data-i18n="probCardTitle">Without QuickBite (Today)</h3>
+              <span class="status-pill status-red"><span class="status-dot"></span>15–25 min</span>
+            </div>
+            <ul class="check-list">
+              <li><span>✕</span><span data-i18n="prob1">15–25 minute lines eat up almost the entire 30-minute break between classes.</span></li>
+              <li><span>✕</span><span data-i18n="prob2">Students have zero visibility into which food counter is fast or completely packed.</span></li>
+              <li><span>✕</span><span data-i18n="prob3">Cash &amp; card payment slowdowns happen right at the serving counter, blocking everyone behind.</span></li>
+              <li><span>✕</span><span data-i18n="prob4">Many students skip lunch entirely or arrive late to afternoon lectures.</span></li>
+            </ul>
+          </article>
+
+          <article class="card solution-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <h3 data-i18n="solCardTitle">With QuickBite Campus</h3>
+              <span class="status-pill status-green"><span class="status-dot"></span>2–4 min</span>
+            </div>
+            <ul class="check-list">
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="sol1">Live Green / Yellow / Red queue radar shows exact wait times before you even leave class.</span></li>
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="sol2">10-minute pickup time slots spread demand evenly across the lunch hour.</span></li>
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="sol3">Pre-order online or choose 'Pay at Pickup'—your hot meal is already packed and waiting.</span></li>
+              <li><span style="color:var(--green-text);font-weight:700;">✓</span><span data-i18n="sol4">Hallway ticket kiosks guarantee equal access for students with dead batteries or no smartphone.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Overview of the 5 Pages -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="pillarsEyebrow">02 • QuickBite Overview</span>
+            <h2 data-i18n="pillarsTitle">Explore All 5 Parts of QuickBite Campus</h2>
+            <p data-i18n="pillarsLead">
+              Every feature is designed for real university life: fast, budget-friendly, and inclusive for every student.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <a href="./menu.html" class="card card-interactive">
+            <div class="icon-badge">🚦</div>
+            <h3 data-i18n="p1Title">Live Menu &amp; Queue</h3>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0.55rem 0 1rem;" data-i18n="p1Desc">
+              Check today's campus dishes and Green/Yellow/Red station wait times in real time.
+            </p>
+            <span style="font-weight:700;font-size:0.88rem;color:var(--brand);" data-i18n="p1Link">Open Live Queue →</span>
+          </a>
+
+          <a href="./order.html" class="card card-interactive">
+            <div class="icon-badge">⏱️</div>
+            <h3 data-i18n="p2Title">Order &amp; Time Slots</h3>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0.55rem 0 1rem;" data-i18n="p2Desc">
+              Pick a 10-minute window and choose Click, Payme, Campus ID, Bank Card, or Pay at Pickup.
+            </p>
+            <span style="font-weight:700;font-size:0.88rem;color:var(--brand);" data-i18n="p2Link">Try Time Slots →</span>
+          </a>
+
+          <a href="./kiosk.html" class="card card-interactive">
+            <div class="icon-badge">🎟️</div>
+            <h3 data-i18n="p3Title">No-Phone Access</h3>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0.55rem 0 1rem;" data-i18n="p3Desc">
+              See how our hallway touchscreen kiosk prints a paper ticket in 15 seconds—no phone required.
+            </p>
+            <span style="font-weight:700;font-size:0.88rem;color:var(--brand);" data-i18n="p3Link">Test Kiosk Simulator →</span>
+          </a>
+
+          <a href="./data.html" class="card card-interactive">
+            <div class="icon-badge">📊</div>
+            <h3 data-i18n="p4Title">Data &amp; Poster</h3>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin:0.55rem 0 1rem;" data-i18n="p4Desc">
+              Review our student survey charts, campaign poster, and interactive Google Form feedback.
+            </p>
+            <span style="font-weight:700;font-size:0.88rem;color:var(--brand);" data-i18n="p4Link">View Research &amp; Poster →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 3-Step Flow -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="howEyebrow">03 • 3-Step Experience</span>
+            <h2 data-i18n="howTitle">From Lecture Hall to Hot Meal in 3 Simple Steps</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="status-pill status-green" style="margin-bottom:0.9rem;"><span class="status-dot"></span>01</span>
+            <h3 data-i18n="step1T">1. Check Color Status</h3>
+            <p style="color:var(--ink-secondary);margin:0.55rem 0 0;font-size:0.93rem;" data-i18n="step1D">
+              Glance at Green, Yellow, or Red wait times to pick the fastest station.
+            </p>
+          </article>
+          <article class="card">
+            <span class="status-pill status-yellow" style="margin-bottom:0.9rem;"><span class="status-dot"></span>02</span>
+            <h3 data-i18n="step2T">2. Book Slot or Print Ticket</h3>
+            <p style="color:var(--ink-secondary);margin:0.55rem 0 0;font-size:0.93rem;" data-i18n="step2D">
+              Reserve online in 30 seconds or tap the hallway kiosk outside the cafeteria.
+            </p>
+          </article>
+          <article class="card">
+            <span class="status-pill status-green" style="margin-bottom:0.9rem;"><span class="status-dot"></span>03</span>
+            <h3 data-i18n="step3T">3. Grab at Express Cubby</h3>
+            <p style="color:var(--ink-secondary);margin:0.55rem 0 0;font-size:0.93rem;" data-i18n="step3D">
+              Walk straight to Pickup Window A/B, pay if needed, and enjoy your full break.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

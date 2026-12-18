@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Menu &amp; Queue — QuickBite Campus</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-page="menu">
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-flex">
+        <div>
+          <span class="eyebrow" data-i18n="menuEyebrow">Page 2 • Real-Time Cafeteria Status</span>
+          <h1 data-i18n="menuTitle">Live Menu &amp; Queue Monitor</h1>
+          <p class="lead" data-i18n="menuLead">
+            Color-coded traffic-light wait times help students choose the fastest station before walking to the cafeteria.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+          <button type="button" id="peak-demo-btn" class="btn btn-secondary btn-sm" data-i18n="btnPeakMode">Toggle Peak Rush Demo</button>
+          <button type="button" id="refresh-queue-btn" class="btn btn-dark btn-sm" data-i18n="btnRefresh">Refresh Live Times</button>
+          <span style="font-family:var(--font-mono);font-size:0.85rem;color:var(--ink-muted);">
+            🕒 <span id="live-clock">12:15</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Traffic Light Legend -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.25rem;align-items:center;">
+          <span class="status-pill status-green"><span class="status-dot"></span><span data-i18n="legendGreen">Green • Fast (2–4 min)</span></span>
+          <span class="status-pill status-yellow"><span class="status-dot"></span><span data-i18n="legendYellow">Yellow • Moderate (6–10 min)</span></span>
+          <span class="status-pill status-red"><span class="status-dot"></span><span data-i18n="legendRed">Red • Busy (12–18 min)</span></span>
+        </div>
+
+        <!-- 3 Live Stations -->
+        <div class="queue-dashboard" id="stations-grid" aria-live="polite"></div>
+
+        <!-- Filter & Today's Menu -->
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Menu Categories">
+            <button type="button" class="filter-tab active" data-cat="all" data-i18n="filterAll">All Items</button>
+            <button type="button" class="filter-tab" data-cat="hot" data-i18n="filterHot">Hot Meals</button>
+            <button type="button" class="filter-tab" data-cat="fast" data-i18n="filterFast">Fast Bowls &amp; Wraps</button>
+            <button type="button" class="filter-tab" data-cat="drinks" data-i18n="filterDrinks">Drinks &amp; Snacks</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+            <button type="button" class="filter-tab" id="green-only-btn">
+              🟢 <span data-i18n="filterFastOnly">Green Queue Only</span>
+            </button>
+            <a href="./order.html" class="btn btn-primary btn-sm" data-i18n="proceedOrder">Go to Order &amp; Time Slots →</a>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
