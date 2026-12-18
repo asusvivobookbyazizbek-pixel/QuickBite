@@ -72,7 +72,7 @@
     <section class="section section-alt">
       <div class="container grid-2" style="align-items:start;">
         <!-- Google Form Column -->
-        <div style="display:grid;gap:1.25rem;">
+        <div class="stack-grid">
           <div class="form-embed-box">
             <div class="form-embed-header">
               <div>
@@ -134,8 +134,8 @@
               Paste your Google Form embed URL (ending in ?embedded=true) to preview it live right here:
             </p>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <input id="gform-url-input" type="url" class="input" style="flex:1;min-width:200px;" placeholder="https://docs.google.com/forms/d/e/.../viewform?embedded=true" />
-              <button type="button" id="load-gform-btn" class="btn btn-dark btn-sm" data-i18n="embedBtn">Load Google Form</button>
+              <input id="gform-url-input" type="url" class="input" style="flex:1 1 100%;min-width:0;" placeholder="https://docs.google.com/forms/d/e/.../viewform?embedded=true" />
+              <button type="button" id="load-gform-btn" class="btn btn-dark btn-sm" style="width:100%;" data-i18n="embedBtn">Load Google Form</button>
             </div>
           </details>
         </div>

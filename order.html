@@ -30,7 +30,7 @@
       <div class="container">
         <form id="order-checkout-form" class="order-layout">
           <!-- Left Column: Items + Time Slots + Payment Options -->
-          <div style="display:grid;gap:1.5rem;">
+          <div class="stack-grid">
             <!-- Step 1: Items -->
             <div class="card">
               <h2 style="font-size:1.3rem;" data-i18n="stepItemsTitle">1. Your Meal Selection</h2>
@@ -117,22 +117,22 @@
             </div>
 
             <div style="border-top:1px solid var(--border);padding-top:1rem;display:grid;gap:0.65rem;font-size:0.92rem;">
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+              <div class="summary-row">
                 <span style="color:var(--ink-secondary);" data-i18n="summarySlot">Time Slot</span>
                 <strong id="summary-slot-val" style="font-family:var(--font-mono);">12:00 – 12:10</strong>
               </div>
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+              <div class="summary-row">
                 <span style="color:var(--ink-secondary);" data-i18n="summaryPay">Payment</span>
                 <strong id="summary-pay-val" style="text-align:right;">Pay at Pickup</strong>
               </div>
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+              <div class="summary-row">
                 <span style="color:var(--ink-secondary);" data-i18n="summaryWait">Est. Pickup Wait</span>
                 <span class="status-pill status-green" style="font-size:0.75rem;padding:0.18rem 0.6rem;">
                   <span class="status-dot"></span>
                   <span data-i18n="summaryWaitVal">~2 min at Express Window</span>
                 </span>
               </div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--border);padding-top:0.85rem;margin-top:0.25rem;">
+              <div class="summary-row" style="align-items:baseline;border-top:1px dashed var(--border);padding-top:0.85rem;margin-top:0.25rem;">
                 <span style="font-weight:700;font-size:1.05rem;" data-i18n="summaryTotal">Total</span>
                 <span id="summary-total-val" style="font-family:var(--font-mono);font-size:1.3rem;font-weight:800;color:var(--brand);">0 UZS</span>
               </div>
